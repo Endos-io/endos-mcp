@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro"><img src="https://img.shields.io/badge/Model%20Context%20Protocol-compatible-000000?logo=modelcontextprotocol&logoColor=white" alt="Model Context Protocol: compatible"></a>
   <a href="https://endos.io/llms.txt"><img src="https://img.shields.io/badge/Transport-Streamable%20HTTP-000000" alt="Transport: Streamable HTTP"></a>
-  <a href="https://endos.io/llms.txt"><img src="https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE-2ea44f" alt="Auth: OAuth 2.1 with PKCE"></a>
+  <a href="https://endos.io/llms.txt"><img src="https://img.shields.io/badge/Auth-OAuth%20%2B%20PKCE%20S256-2ea44f" alt="Auth: OAuth with PKCE (S256)"></a>
   <a href="https://endos.io"><img src="https://img.shields.io/badge/Hosting-Endos%20Cloud-0e7490" alt="Hosting: Endos Cloud"></a>
   <a href="#claude-web-desktop--mobile"><img src="https://img.shields.io/badge/Works%20with-Claude-d97757" alt="Works with Claude"></a>
 </p>
