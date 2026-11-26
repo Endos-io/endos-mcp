@@ -26,8 +26,9 @@
 
 **Endos MCP** is verified execution and commerce infrastructure for AI agents. It sits between an
 AI agent and external MCP tools or services. On the Standard plan, it verifies outbound requests,
-sanitizes responses, holds write calls to connected tools for the owner's yes, and pauses
-unfamiliar destinations or changed tools for explicit human approval. On the Free plan, it shows
+sanitizes responses, holds write calls to connected tools for the owner's yes, holds changed tools
+for the owner's approval, and, when the owner turns on the destination allow-list, holds calls to
+destinations not on it. On the Free plan, it shows
 the agents' calls and answers without checking, cleaning or holding them.
 
 - **Hosted MCP Endpoint:** `https://app.endos.io/mcp` (Streamable HTTP, MCP `2025-03-26`+)
@@ -37,69 +38,99 @@ the agents' calls and answers without checking, cleaning or holding them.
 This repository holds Endos MCP's public documentation, setup files and skills. The server runs as
 a hosted service; its source code is private and is not part of this repository.
 
+> [!IMPORTANT]
+> On the Free plan, Endos MCP does not check or stop what your agents send. Checks, cleaning and
+> holds are on the Standard plan. See [Pricing](#pricing).
+
 ## One-click setup
 
-Pick how your agent reaches its tools. Online tools connect through the hosted endpoint; tools
-that run on your own computer connect through the Local Helper.
+Pick your app below. Each button opens your app's own install or connector screen; you then sign
+in, and the owner approves the agent.
 
 <table>
   <tr>
-    <td align="center" width="33%">
-      <a href="https://claude.ai/settings/connectors"><img src="https://img.shields.io/badge/Claude-Add%20connector-d97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add to Claude"></a><br>
-      <a href="https://claude.ai/settings/connectors"><b>Add to Claude</b></a><br>
-      Opens Claude's connectors. Add <code>https://app.endos.io/mcp</code> as a custom connector, then sign in and approve.
+    <td align="center" width="25%">
+      <a href="https://claude.ai/customize/connectors"><img src="https://img.shields.io/badge/Claude-d97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add to Claude"><br><b>Add to Claude</b></a><br>
+      <sub>Opens Claude's connectors: <b>Add</b> → <b>Add custom connector</b>, then paste <code>https://app.endos.io/mcp</code>.</sub>
     </td>
-    <td align="center" width="33%">
-      <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-Install-6b7280?style=for-the-badge&logo=apple&logoColor=white" alt="Install the Local Helper"></a><br>
-      <a href="https://endos.io/install"><b>Install the Local Helper</b></a><br>
-      One command on macOS or Linux, for Claude Desktop, Claude Code and Cursor.
+    <td align="center" width="25%">
+      <a href="https://cursor.com/en/install-mcp?name=endos-mcp&config=eyJ1cmwiOiJodHRwczovL2FwcC5lbmRvcy5pby9tY3AifQ=="><img src="https://img.shields.io/badge/Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Add to Cursor"><br><b>Add to Cursor</b></a><br>
+      <sub>Adds the online connection to Cursor.</sub>
     </td>
-    <td align="center" width="33%">
-      <a href="https://endos.io/llms.txt"><img src="https://img.shields.io/badge/Agent-Setup%20guide-000000?style=for-the-badge" alt="Agent setup guide"></a><br>
-      <a href="https://endos.io/llms.txt"><b>Let your agent set it up</b></a><br>
-      The setup guide written for AI agents. Copy a prompt below.
+    <td align="center" width="25%">
+      <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522endos-mcp%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapp.endos.io%252Fmcp%2522%257D"><img src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge" alt="Add to VS Code"><br><b>Add to VS Code</b></a><br>
+      <sub>Opens VS Code's MCP install review screen.</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-6b7280?style=for-the-badge" alt="Install the Local Helper"><br><b>Install the Local Helper</b></a><br>
+      <sub>For tools on your own computer (macOS, Linux).</sub>
     </td>
   </tr>
 </table>
 
 ### Let your agent do the setup
 
-For online tools, paste this into your agent:
+Most AI agents can set up the connection themselves. For online tools, paste this into your agent:
 
 ```text
 Set up Endos MCP for this agent using the official setup guide at https://endos.io/llms.txt and the MCP server URL https://app.endos.io/mcp. Then start the Endos MCP sign-in so I can approve this agent.
 ```
 
-For tools on this computer (macOS or Linux), paste this instead:
+For tools on this computer (macOS or Linux):
 
 ```text
 Install the Endos MCP Local Helper on this device using the official agent guide at https://endos.io/install-agent.md. Ask me before running anything, then start the approval so I can approve this agent.
 ```
 
-The agent cannot approve itself: you approve it on the sign-in page.
+The agent cannot approve itself: the owner approves it on the sign-in page.
 
-## Quick Setup
+## Contents
 
-**Before you connect:** the owner picks a plan at https://endos.io/pricing (Free, or Standard for the checks) and adds
-the online tools Endos should guard at https://endos.io/owner/tools (up to 50 tool servers; for a
-tool with OAuth sign-in, the owner connects its account there).
+- [Supported apps](#supported-apps)
+- [Before you connect](#before-you-connect)
+- [Built-In Tools](#built-in-tools-endos_)
+- [How it works](#how-it-works)
+- [Human-in-the-Loop & Commerce Controls](#human-in-the-loop--commerce-controls)
+- [Data and security](#data-and-security)
+- [Local Helper](#local-helper)
+- [Skills](#skills)
+- [Troubleshooting](#troubleshooting)
+- [Pricing](#pricing) · [Limits](#limits) · [Support](#support) · [Links](#links)
+
+## Supported apps
+
+Endos MCP works with apps that support remote MCP servers with OAuth sign-in. The address is
+`https://app.endos.io/mcp`.
+
+| App | How to connect | Tested with Endos MCP |
+| :--- | :--- | :--- |
+| Claude (web, desktop, mobile) | **Customize → Connectors → Add → Add custom connector**, paste the address, then **Add** and **Connect** | Yes |
+| Claude Code | `claude mcp add --transport http endos https://app.endos.io/mcp`, then `/mcp` to sign in | Not yet |
+| Cursor | The **Add to Cursor** button above | Not yet |
+| VS Code | The **Add to VS Code** button above | Not yet |
+| Gemini CLI | `gemini mcp add --transport http endos https://app.endos.io/mcp`; sign-in starts on first use, or with `/mcp auth endos` | Not yet |
+| Codex | Add `[mcp_servers.endos]` with `url = "https://app.endos.io/mcp"` to its config, then `codex mcp login endos` | Not yet |
+| ChatGPT | **Plugins → + → Add custom MCP server**, paste the address. Full MCP needs a Business or Enterprise/Edu plan | Not yet |
+| Any other app | Add `https://app.endos.io/mcp` as a remote (Streamable HTTP) server. [`mcp.json`](mcp.json) holds that single connection | |
+
+It does not work with AI apps that run inside a web page. For tools on your own computer, use the
+[Local Helper](#local-helper).
+
+## Before you connect
+
+The owner picks a plan at https://endos.io/pricing (Free, or Standard for the checks) and adds the
+online tools Endos should guard at https://endos.io/owner/tools (up to 50 tool servers; for a tool
+with OAuth sign-in, the owner connects its account there).
 
 ### Claude (Web, Desktop & Mobile)
 
-1. Open **Customize → Connectors → Add custom connector**.
-2. Enter the endpoint URL: `https://app.endos.io/mcp`
+1. Open **Customize → Connectors**, then **Add → Add custom connector**.
+2. Enter the endpoint URL: `https://app.endos.io/mcp`, then **Add** and **Connect**.
 3. Complete OAuth sign-in. On the sign-in page, the owner checks the app and presses **Allow**,
    choosing an existing agent or a new one.
 4. Remove the guarded tools' own direct connectors, so the agent cannot reach them around Endos.
 
 A connection lasts up to 30 days and ends after 7 idle days.
-
-### Other AI apps
-
-Endos MCP generally works with apps that support remote MCP servers with OAuth sign-in: add
-`https://app.endos.io/mcp` as a remote (Streamable HTTP) server.
-[`mcp.json`](mcp.json) holds that single connection. It does not work with AI apps that run
-inside a web page.
 
 ## Built-In Tools (`endos_*`)
 
@@ -112,7 +143,7 @@ without bypassing owner approvals:
 | `endos_get_status` | Returns approval state, active verification modes, pending holds, and the last tool list taken. |
 | `endos_list_held_items` | Lists each hold awaiting the owner's decision (paused calls, new destinations, changed tools), newest first, with its expiry and hold id. |
 | `endos_check_before_sending` | Dry-runs outbound text before transmission against Endos's outgoing check. |
-| `endos_explain_refusal` | Explains why a call was refused or held and how to adjust it (never exposes blocked values). |
+| `endos_explain_refusal` | Explains why a call was refused, held or withheld, and what to change; it does not show the blocked value. |
 | `endos_get_cleaning_report` | Shows counts by category of hidden instructions or sensitive items removed from responses. |
 | `endos_list_connections` | Lists connected downstream services, whether each worked at the last check, its tool count, and the names of its usable tools. |
 | `endos_list_changed_tools` | Lists new or modified tools held pending owner re-approval, by connection id and tool name (names only, no diffs). |
@@ -121,26 +152,55 @@ without bypassing owner approvals:
 Anyone can list these tools without signing in. Calling one needs sign-in, the owner's approval
 and an active plan. None of them sends, approves, releases, changes or deletes anything.
 
+## How it works
+
+1. The agent's app connects to `https://app.endos.io/mcp` and signs in with OAuth.
+2. The owner approves the agent on the sign-in page. An agent cannot approve itself.
+3. The agent sees the owner's tools through Endos, plus the seven `endos_` tools.
+4. On the Standard plan, each call is checked before the tool is contacted, each answer is checked
+   before it returns, and anything that needs the owner waits on the Endos dashboard. On the Free
+   plan, calls and answers pass through and are shown on the Calls page.
+
 ## Human-in-the-Loop & Commerce Controls
 
-These controls are on the Standard plan, except approving each app at sign-in, which applies on
-both plans.
+These controls are on the Standard plan, except approving each app at sign-in, connecting a
+tool's account and the audit log, which apply on both plans.
 
 - **Owner-Only Approval:** The owner approves each new app at sign-in, and, on the Standard plan,
-  new destinations and changed tools are held until the owner approves them. Agents cannot
-  self-approve.
+  changed tools are held until the owner approves them, and so are new destinations when the
+  owner turns on the destination allow-list. Agents cannot self-approve.
 - **Connected Tool Logins:** For online tools with OAuth sign-in (for example Stripe or Shopify
   MCPs), the owner connects the account; Endos seals the tokens, so the agent is not given them.
   On the Standard plan, Endos adds them only after its checks, and each write call to a
   connected tool is held for the owner's yes.
 - **Audit Logs:** Retains 90 days of action metadata exportable as CSV or JSON.
 
+## Data and security
+
+- **Sign-in:** OAuth with PKCE (`S256` only). Each agent needs the owner's approval, and an agent
+  cannot approve itself.
+- **Tool logins:** sealed by Endos and added to calls on Endos's side; the agent is not given them.
+- **Audit records:** a summary of each call (what and when, not its content), kept for 90 days and
+  downloadable as CSV or JSON.
+- **Calls page:** calls are stored locked, opened only when the owner views them, and deleted after
+  30 days.
+- **On the Standard plan:** calls carrying recognized personal or health details, secrets or
+  risky links are refused before the tool is contacted; email addresses, names and handles are
+  allowed with an alert unless the owner sets them to block; hidden instructions and tracking
+  data are removed from answers; steering text in a tool's description is removed, or the tool
+  is left out of the list.
+- **Online tools** behind Endos must use `https`.
+- **Accounts:** agents never approved are deleted after 7 days, and owners can export or erase
+  their account.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## Local Helper
 
 For agents that run tools on your own computer, Endos also offers a Local Helper, for Claude
 Desktop, Claude Code and Cursor on macOS and Linux. On the Standard plan, it checks calls to local
-MCP tools, and for x402 web payments in USDC on Base it enforces a daily spending cap per agent
-that the owner sets. It installs on either plan.
+MCP tools, and for x402 web payments in USDC on Base it checks the payee and amount, and keeps
+each agent within a daily spending cap when the owner sets one. It installs on either plan.
 
 Install it with one command:
 
@@ -149,8 +209,8 @@ curl -fsSL https://endos.io/install.sh | sh
 ```
 
 The installer finds the supported apps on this computer, checks the download before running it,
-and sets up the local MCP programs it finds. Then the owner opens the approval link, signs in and
-approves the agent.
+and sets up the local MCP programs it finds. Then the owner opens the approval link, signs in,
+enters the code shown in Terminal and presses **Approve**.
 
 Step-by-step guide: https://endos.io/install-human · Agent guide: https://endos.io/install-agent.md
 
@@ -169,7 +229,25 @@ that load skills:
 | [held-items-and-changed-tools](skills/held-items-and-changed-tools/SKILL.md) | What waits for the owner's decision |
 | [missing-tools-or-cleaned-answers](skills/missing-tools-or-cleaned-answers/SKILL.md) | A tool that seems missing, or an answer that looks shortened |
 
+## Troubleshooting
+
+- **Only the `endos_` tools list, and calls ask for sign-in:** the app has not signed in yet, or
+  its connection ended. Sign in again; the owner presses **Allow** on the sign-in page.
+- **Calls stopped after working:** a connection ends after 7 idle days and lasts up to 30 days;
+  sign in again. If a Standard subscription has ended, calls pause after a 7-day grace period,
+  until the owner renews or moves to Free.
+- **A tool is missing:** `endos_list_connections` shows each connection and its usable tools;
+  `endos_list_changed_tools` shows tools held after a change (Standard plan).
+- **A call was refused or held:** when the answer shows a call id, `endos_explain_refusal`
+  explains it from that id. Some answers, such as a changed tool that is held or a tool whose
+  account is not connected, show no call id; their text says what to do.
+- **An answer looks shortened:** `endos_get_cleaning_report` shows what was removed, as counts
+  (Standard plan).
+
 ## Pricing
+
+> [!IMPORTANT]
+> The Free plan shows your agents' calls and answers but does not check, clean or hold them.
 
 - **Free:** £0, no card needed. Shows your agents' tool calls
   and what came back. Calls are stored locked, opened only when you view them, and deleted after
