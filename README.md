@@ -142,6 +142,7 @@ Details: https://endos.io/pricing
 - Setup guide for agents: https://endos.io/llms.txt
 - MCP Registry: `io.endos/endos-mcp` ([`server.json`](server.json))
 - Glama: https://glama.ai/mcp/connectors/io.endos/endos-mcp
+- mcpi: https://mcpi.app/servers/endos-mcp
 
 ## Copyright
 
