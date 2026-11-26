@@ -1,0 +1,47 @@
+---
+name: missing-tools-or-cleaned-answers
+description: Covers what Endos MCP's tools show when a tool seems missing or a connection fails, and when a tool's answer looks shortened or changed.
+---
+
+# A missing tool, or an answer that looks cleaned
+
+## A tool seems missing
+
+Three read-only tools help find out why.
+
+- `endos_list_connections` lists the services connected behind Endos for this
+  agent, with each connection's id and, for one that listed, how many tools it
+  showed. Online, it shows whether each one worked at the last check; it does
+  not test it again. It shows no addresses or keys.
+- `endos_get_status` gives one summary of the whole setup, including whether
+  the owner approved the agent, and when the last tool list was taken and how
+  many tools it found.
+- `endos_list_changed_tools` lists the tools that are new or changed since
+  the owner approved them. A tool used before that is no longer available may
+  be here: Endos holds it until the owner looks at it again, and only the
+  owner can release it, on the Endos dashboard.
+
+Online tools that need a plain API key are not supported yet.
+
+## An answer looks shortened or changed
+
+Endos can remove parts of a tool's answer before the agent gets it. A cleaned
+answer still reaches the agent, with those parts taken out and a note that
+begins `Endos cleaned this answer before you got it.` and carries the call id.
+
+`endos_get_cleaning_report` takes that call id and shows what Endos removed,
+as counts by category (for example hidden instructions, secrets, tracking data
+or personal details), or that nothing was removed. It also covers a withheld
+answer.
+
+It does not show the removed text or the original answer. It says when it has
+no call with that id (unknown, expired or another agent's).
+
+For why a call was refused or held, `endos_explain_refusal` is the matching
+tool.
+
+## A useful next step
+
+Telling the user what was found, for example which connection did not work at
+the last check, or which tool is waiting for the owner, so the owner can act
+on the Endos dashboard.

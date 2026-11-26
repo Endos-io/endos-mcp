@@ -1,0 +1,130 @@
+# Endos MCP
+
+[![Endos MCP MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.endos/endos-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.endos/endos-mcp)
+
+## Overview
+
+**Endos MCP** is verified execution and commerce infrastructure for AI agents. It sits between an
+AI agent and external MCP tools or services—verifying outbound requests, sanitizing responses,
+holding write calls to connected tools for the owner's yes, and pausing unfamiliar destinations
+or changed tools for explicit human approval.
+
+- **Hosted MCP Endpoint:** `https://app.endos.io/mcp` (Streamable HTTP, MCP `2025-03-26`+)
+- **Authentication:** OAuth 2.1 with PKCE (`S256` only) and rotating refresh tokens
+- **Canonical Agent Setup:** `https://endos.io/llms.txt`
+
+This repository holds Endos MCP's public documentation, setup files and skills. The server runs as
+a hosted service; its source code is private and is not part of this repository.
+
+## Quick Setup
+
+**Before you connect:** the owner picks a plan at https://endos.io/pricing (Free, or Standard for the checks) and adds
+the online tools Endos should guard at https://endos.io/owner/tools (up to 50 tool servers; for a
+tool with OAuth sign-in, the owner connects its account there).
+
+### Claude (Web, Desktop & Mobile)
+
+1. Open **Customize → Connectors → Add custom connector**.
+2. Enter the endpoint URL: `https://app.endos.io/mcp`
+3. Complete OAuth sign-in. On the sign-in page, the owner checks the app and presses **Allow**,
+   choosing an existing agent or a new one.
+4. Remove the guarded tools' own direct connectors, so the agent cannot reach them around Endos.
+
+A connection lasts up to 30 days and ends after 7 idle days.
+
+### Other AI apps
+
+Endos MCP generally works with apps that support remote MCP servers with OAuth sign-in: add
+`https://app.endos.io/mcp` as a remote (Streamable HTTP) server.
+[`mcp.json`](mcp.json) holds that single connection. It does not work with AI apps that run
+inside a web page.
+
+## Built-In Tools (`endos_*`)
+
+Endos MCP exposes seven read-only governance tools so agents can inspect status and refusals
+without bypassing owner approvals:
+
+<!-- tools:start (names checked by scripts/check_repo.py) -->
+| Tool | Purpose |
+| :--- | :--- |
+| `endos_get_status` | Returns approval state, active verification modes, pending holds, and the last tool list taken. |
+| `endos_list_held_items` | Lists paused calls, new destinations, or changed tools awaiting owner review. |
+| `endos_check_before_sending` | Dry-runs outbound text before transmission against Endos's outgoing check. |
+| `endos_explain_refusal` | Explains why a call was refused or held and how to adjust it (never exposes blocked values). |
+| `endos_get_cleaning_report` | Shows counts by category of hidden instructions or sensitive items removed from responses. |
+| `endos_list_connections` | Lists connected downstream services, tool counts, and whether each worked at the last check. |
+| `endos_list_changed_tools` | Lists newly added or modified tools held pending owner re-approval. |
+<!-- tools:end -->
+
+Anyone can list these tools without signing in. Calling one needs sign-in, the owner's approval
+and an active plan. None of them sends, approves, releases, changes or deletes anything.
+
+## Human-in-the-Loop & Commerce Controls
+
+- **Owner-Only Approval:** The owner approves each new app at sign-in, and new destinations and
+  changed tools are held until the owner approves them. Agents cannot self-approve.
+- **Connected Tool Logins:** For online tools with OAuth sign-in (for example Stripe or Shopify
+  MCPs), the owner connects the account; Endos seals the tokens and adds them only after its
+  checks, so the agent is not given them. Each write call to a connected tool is held for the
+  owner's yes.
+- **Audit Logs:** Retains 90 days of action metadata exportable as CSV or JSON.
+
+## Local Helper
+
+For agents that run tools on your own computer, Endos also offers a Local Helper. It checks calls
+to local MCP tools, and for x402 web payments in USDC on Base it enforces a daily spending cap per
+agent that the owner sets. The Local Helper is not part of this repository; to set it up, see
+https://endos.io/install.
+
+## Skills
+
+[`skills/`](skills/) holds plain instruction files that describe how Endos MCP behaves, for agents
+that load skills:
+
+| Skill | Covers |
+| :--- | :--- |
+| [connecting-endos-mcp](skills/connecting-endos-mcp/SKILL.md) | Adding the address, sign-in and owner approval |
+| [handling-an-endos-refusal](skills/handling-an-endos-refusal/SKILL.md) | Refused, held and withheld calls, and the call id |
+| [checking-text-before-sending](skills/checking-text-before-sending/SKILL.md) | Checking text without sending it |
+| [held-items-and-changed-tools](skills/held-items-and-changed-tools/SKILL.md) | What waits for the owner's decision |
+| [missing-tools-or-cleaned-answers](skills/missing-tools-or-cleaned-answers/SKILL.md) | A tool that seems missing, or an answer that looks shortened |
+
+## Pricing
+
+- **Free:** £0, no card needed. Shows your agents' tool calls
+  and what came back. Calls are stored locked, opened only when you view them, and deleted after
+  30 days; about 1,000 calls a month are saved in full. On the Free plan, Endos does not check or
+  stop what your agents send: secrets and personal information in a call reach the tool as the
+  agent wrote them.
+- **Standard:** £20 per user per month, one owner. Everything in Free, and Endos checks each call
+  before it leaves.
+- **Enterprise:** contact@endos.io
+
+Details: https://endos.io/pricing
+
+## Limits
+
+- Endos checks calls routed through it, and refuses recognized forms of sensitive data, not every
+  possible form.
+- Online tools that need a plain API key are not supported yet; there is no approval by amount.
+- `endos_check_before_sending` takes up to 100,000 characters, and Endos limits how often it can
+  be used.
+
+## Support
+
+- Account, billing or setup questions: contact@endos.io
+- Bugs in these docs, setup files or skills, or in the hosted service: open an issue on GitHub.
+  Leave out personal data, keys, tokens and the blocked text; the call id is enough.
+- Security problems: see [SECURITY.md](SECURITY.md). Do not open a public issue.
+
+## Links
+
+- Website: https://endos.io
+- Setup guide for agents: https://endos.io/llms.txt
+- MCP Registry: `io.endos/endos-mcp` ([`server.json`](server.json))
+- Glama: https://glama.ai/mcp/connectors/io.endos/endos-mcp
+
+## Copyright
+
+Copyright 2026 Endos. All rights reserved. The Endos MCP service, its source code and this
+repository's files are proprietary.

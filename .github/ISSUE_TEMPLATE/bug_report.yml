@@ -1,0 +1,53 @@
+name: Bug report
+description: Something in Endos MCP or in this repository's files does not work as described
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not include email addresses, account ids,
+        passwords, API keys, tokens or other personal data.
+
+        For account, billing or setup questions, email contact@endos.io.
+        For a security vulnerability, follow SECURITY.md instead of opening an issue.
+  - type: input
+    id: ai-app
+    attributes:
+      label: Which AI app
+      description: The AI app you connected to Endos MCP, and its version if you know it.
+      placeholder: e.g. Claude desktop app
+    validations:
+      required: true
+  - type: textarea
+    id: what-you-did
+    attributes:
+      label: What you did
+      description: The steps that lead to the problem.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: |
+        What you saw instead. If Endos refused a call and showed a call id,
+        give the call id. Do not paste the text that was blocked.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: checkboxes
+    id: redacted
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed personal data, keys and tokens from this report
+          required: true
