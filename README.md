@@ -1,8 +1,25 @@
 # Endos MCP
 
-[![Endos MCP MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.endos/endos-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.endos/endos-mcp)
-
-[![MCP status](https://mcpi.app/servers/endos-mcp/badge.svg)](https://mcpi.app/servers/endos-mcp)
+<p align="center">
+  <a href="https://endos.io"><img src="https://img.shields.io/badge/Official-Endos-0e7490" alt="Official: Endos"></a>
+  <a href="https://endos.io/pricing"><img src="https://img.shields.io/badge/License-Proprietary-555555" alt="License: Proprietary"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.endos/endos-mcp"><img src="https://img.shields.io/badge/MCP%20Registry-io.endos%2Fendos--mcp-000000" alt="MCP Registry: io.endos/endos-mcp"></a>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Model%20Context%20Protocol-Streamable%20HTTP-000000" alt="MCP: Streamable HTTP">
+  <img src="https://img.shields.io/badge/Auth-OAuth%202.1%20%2B%20PKCE-2ea44f" alt="Auth: OAuth 2.1 with PKCE">
+  <img src="https://img.shields.io/badge/Hosting-Endos%20Cloud-0e7490" alt="Hosting: Endos Cloud">
+  <img src="https://img.shields.io/badge/Works%20with-Claude-d97757" alt="Works with Claude">
+</p>
+<p align="center">
+  <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-macOS%20%7C%20Linux-6b7280" alt="Local Helper: macOS and Linux"></a>
+  <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper%20apps-Claude%20Desktop%20%7C%20Claude%20Code%20%7C%20Cursor-6b7280" alt="Local Helper apps: Claude Desktop, Claude Code, Cursor"></a>
+  <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper%20payments-x402%20%C2%B7%20USDC%20on%20Base-6b7280" alt="Local Helper payments: x402, USDC on Base"></a>
+</p>
+<p align="center">
+  <a href="https://glama.ai/mcp/connectors/io.endos/endos-mcp"><img src="https://glama.ai/mcp/connectors/io.endos/endos-mcp/badges/score.svg" alt="Endos MCP MCP connector – tool definition quality and endpoint health on Glama"></a>
+  <a href="https://mcpi.app/servers/endos-mcp"><img src="https://mcpi.app/servers/endos-mcp/badge.svg" alt="MCP status"></a>
+</p>
 
 ## Overview
 
