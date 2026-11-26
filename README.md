@@ -37,6 +37,47 @@ the agents' calls and answers without checking, cleaning or holding them.
 This repository holds Endos MCP's public documentation, setup files and skills. The server runs as
 a hosted service; its source code is private and is not part of this repository.
 
+## One-click setup
+
+Pick how your agent reaches its tools. Online tools connect through the hosted endpoint; tools
+that run on your own computer connect through the Local Helper.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://claude.ai/settings/connectors"><img src="https://img.shields.io/badge/Claude-Add%20connector-d97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add to Claude"></a><br>
+      <a href="https://claude.ai/settings/connectors"><b>Add to Claude</b></a><br>
+      Opens Claude's connectors. Add <code>https://app.endos.io/mcp</code> as a custom connector, then sign in and approve.
+    </td>
+    <td align="center" width="33%">
+      <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-Install-6b7280?style=for-the-badge&logo=apple&logoColor=white" alt="Install the Local Helper"></a><br>
+      <a href="https://endos.io/install"><b>Install the Local Helper</b></a><br>
+      One command on macOS or Linux, for Claude Desktop, Claude Code and Cursor.
+    </td>
+    <td align="center" width="33%">
+      <a href="https://endos.io/llms.txt"><img src="https://img.shields.io/badge/Agent-Setup%20guide-000000?style=for-the-badge" alt="Agent setup guide"></a><br>
+      <a href="https://endos.io/llms.txt"><b>Let your agent set it up</b></a><br>
+      The setup guide written for AI agents. Copy a prompt below.
+    </td>
+  </tr>
+</table>
+
+### Let your agent do the setup
+
+For online tools, paste this into your agent:
+
+```text
+Set up Endos MCP for this agent using the official setup guide at https://endos.io/llms.txt and the MCP server URL https://app.endos.io/mcp. Then start the Endos MCP sign-in so I can approve this agent.
+```
+
+For tools on this computer (macOS or Linux), paste this instead:
+
+```text
+Install the Endos MCP Local Helper on this device using the official agent guide at https://endos.io/install-agent.md. Ask me before running anything, then start the approval so I can approve this agent.
+```
+
+The agent cannot approve itself: you approve it on the sign-in page.
+
 ## Quick Setup
 
 **Before you connect:** the owner picks a plan at https://endos.io/pricing (Free, or Standard for the checks) and adds
@@ -96,10 +137,24 @@ both plans.
 
 ## Local Helper
 
-For agents that run tools on your own computer, Endos also offers a Local Helper. It checks calls
-to local MCP tools, and for x402 web payments in USDC on Base it enforces a daily spending cap per
-agent that the owner sets. The Local Helper is not part of this repository; to set it up, see
-https://endos.io/install.
+For agents that run tools on your own computer, Endos also offers a Local Helper, for Claude
+Desktop, Claude Code and Cursor on macOS and Linux. On the Standard plan, it checks calls to local
+MCP tools, and for x402 web payments in USDC on Base it enforces a daily spending cap per agent
+that the owner sets. It installs on either plan.
+
+Install it with one command:
+
+```bash
+curl -fsSL https://endos.io/install.sh | sh
+```
+
+The installer finds the supported apps on this computer, checks the download before running it,
+and sets up the local MCP programs it finds. Then the owner opens the approval link, signs in and
+approves the agent.
+
+Step-by-step guide: https://endos.io/install-human · Agent guide: https://endos.io/install-agent.md
+
+The Local Helper is not part of this repository.
 
 ## Skills
 
@@ -146,6 +201,7 @@ Details: https://endos.io/pricing
 
 - Website: https://endos.io
 - Setup guide for agents: https://endos.io/llms.txt
+- Local Helper: https://endos.io/install
 - MCP Registry: `io.endos/endos-mcp` ([`server.json`](server.json))
 - Glama: https://glama.ai/mcp/connectors/io.endos/endos-mcp
 - mcpi: https://mcpi.app/servers/endos-mcp
