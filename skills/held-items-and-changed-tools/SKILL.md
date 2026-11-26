@@ -1,6 +1,6 @@
 ---
 name: held-items-and-changed-tools
-description: Covers endos_list_held_items and endos_list_changed_tools in Endos MCP, which show what waits for the owner's decision; only the owner decides, on the Endos dashboard.
+description: Covers endos_list_held_items, which lists each hold of this agent that waits for the owner's decision, and endos_list_changed_tools, which names only the held changed tools; only the owner decides, on the Endos dashboard.
 ---
 
 # Held items and changed tools
@@ -10,10 +10,11 @@ tools show them.
 
 ## Held items
 
-`endos_list_held_items` lists this agent's held items, newest first: things
-Endos stopped and kept for the owner's decision, such as a tool call that
-needs approval, a call to a destination the owner has not approved yet, or a
-tool or connection that changed since approval.
+`endos_list_held_items` lists this agent's holds that wait for the owner's
+decision, one line per hold, newest first. It covers each kind Endos holds: a
+tool call that needs approval, a call to a destination the owner has not
+approved yet, or a tool or connection that changed since approval. It suits
+seeing what still waits after Endos held a call.
 
 - For a tool whose account the owner connected with OAuth sign-in, each write
   call is held for the owner's yes; one yes sends that call once.
@@ -23,19 +24,26 @@ tool or connection that changed since approval.
 - A hold id is a different number from a call id. `endos_explain_refusal`
   takes the call id shown in the held answer.
 - It does not show call content, and says so when nothing is waiting.
+- Held changed tools appear here too. `endos_list_changed_tools` names only
+  the changed tools, by connection id.
 
 ## Changed tools
 
-`endos_list_changed_tools` lists the tools that are new or changed since the
-owner approved them, as connection id and tool name. A changed tool is one
-whose description or input schema differs from what the owner approved. Endos
-holds it until the owner looks at it again, and the agent cannot use it while
-it is held.
+`endos_list_changed_tools` names only the changed tools: the tool definitions
+that changed, or are new, since the owner approved them, by connection id and
+tool name. A changed tool is one whose description or input schema differs
+from what the owner approved. Endos holds it until the owner looks at it
+again, and the agent cannot use it while it is held. It suits a tool used
+before that is no longer available.
 
 - An optional `connection` id (from `endos_list_connections`) narrows the list
   to that connection.
 - It shows names only. Endos does not keep earlier tool descriptions, so it
   cannot show what changed.
+- `endos_list_held_items` lists these same holds among the other kinds, with
+  when each expires and its hold id.
+- `endos_list_connections` names each connection's usable tools, so a held
+  changed tool is not among those names.
 
 ## Who decides
 

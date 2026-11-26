@@ -11,15 +11,20 @@ Three read-only tools help find out why.
 
 - `endos_list_connections` lists the services connected behind Endos for this
   agent, with each connection's id and, for one that listed, how many tools it
-  showed. Online, it shows whether each one worked at the last check; it does
-  not test it again. It shows no addresses or keys.
+  showed and the names of its usable tools: the ones the last tool list showed
+  this agent, so not held, hidden or refused. Online, it shows whether each one
+  worked at the last check; it does not test it again. A connection listed
+  before Endos kept tool names shows `names after the next tool list` in place
+  of names. A tool whose name Endos cannot show is counted but not named. It
+  shows no addresses or keys.
 - `endos_get_status` gives one summary of the whole setup, including whether
   the owner approved the agent, and when the last tool list was taken and how
   many tools it found.
-- `endos_list_changed_tools` lists the tools that are new or changed since
-  the owner approved them. A tool used before that is no longer available may
-  be here: Endos holds it until the owner looks at it again, and only the
-  owner can release it, on the Endos dashboard.
+- `endos_list_changed_tools` names only the held changed tools: the ones that
+  are new or changed since the owner approved them, by connection id and tool
+  name. A tool used before that is no longer available may be here: Endos
+  holds it until the owner looks at it again, and only the owner can release
+  it, on the Endos dashboard.
 
 Online tools that need a plain API key are not supported yet.
 

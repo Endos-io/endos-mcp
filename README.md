@@ -68,12 +68,12 @@ without bypassing owner approvals:
 | Tool | Purpose |
 | :--- | :--- |
 | `endos_get_status` | Returns approval state, active verification modes, pending holds, and the last tool list taken. |
-| `endos_list_held_items` | Lists paused calls, new destinations, or changed tools awaiting owner review. |
+| `endos_list_held_items` | Lists each hold awaiting the owner's decision (paused calls, new destinations, changed tools), newest first, with its expiry and hold id. |
 | `endos_check_before_sending` | Dry-runs outbound text before transmission against Endos's outgoing check. |
 | `endos_explain_refusal` | Explains why a call was refused or held and how to adjust it (never exposes blocked values). |
 | `endos_get_cleaning_report` | Shows counts by category of hidden instructions or sensitive items removed from responses. |
-| `endos_list_connections` | Lists connected downstream services, tool counts, and whether each worked at the last check. |
-| `endos_list_changed_tools` | Lists newly added or modified tools held pending owner re-approval. |
+| `endos_list_connections` | Lists connected downstream services, whether each worked at the last check, its tool count, and the names of its usable tools. |
+| `endos_list_changed_tools` | Lists new or modified tools held pending owner re-approval, by connection id and tool name (names only, no diffs). |
 <!-- tools:end -->
 
 Anyone can list these tools without signing in. Calling one needs sign-in, the owner's approval
