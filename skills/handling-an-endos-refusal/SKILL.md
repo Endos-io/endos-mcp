@@ -8,6 +8,10 @@ description: Covers what refused, held and withheld mean in Endos MCP, and how e
 When Endos MCP refuses, holds or withholds a call, its answer carries a line of
 the form `Endos call id: <id> (endos_explain_refusal explains it).`
 
+Refusals for what a call carries, holds and withheld answers happen on the
+Standard plan. On the Free plan, Endos refuses only the few calls it cannot
+run safely and holds or withholds nothing.
+
 ## What the outcomes mean
 
 - **Refused**: Endos stopped the call.

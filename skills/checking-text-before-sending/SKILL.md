@@ -25,8 +25,9 @@ refused when it goes out through a real call.
 
 ## What allowed means
 
-Allowed is not a promise. A real call gets other checks too, so it may still
-be refused or held.
+Allowed is not a promise. On the Standard plan, a real call gets other checks
+too, so it may still be refused or held. On the Free plan, a real call is not
+checked.
 
 ## What it does not do
 

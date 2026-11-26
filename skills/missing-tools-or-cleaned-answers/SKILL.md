@@ -22,15 +22,16 @@ Three read-only tools help find out why.
   many tools it found.
 - `endos_list_changed_tools` names only the held changed tools: the ones that
   are new or changed since the owner approved them, by connection id and tool
-  name. A tool used before that is no longer available may be here: Endos
-  holds it until the owner looks at it again, and only the owner can release
-  it, on the Endos dashboard.
+  name. On the Standard plan, a tool used before that is no longer available
+  may be here: Endos holds it until the owner looks at it again, and only the
+  owner can release it, on the Endos dashboard.
 
 Online tools that need a plain API key are not supported yet.
 
 ## An answer looks shortened or changed
 
-Endos can remove parts of a tool's answer before the agent gets it. A cleaned
+On the Standard plan, Endos can remove parts of a tool's answer before the
+agent gets it; on the Free plan, answers arrive as the tool sent them. A cleaned
 answer still reaches the agent, with those parts taken out and a note that
 begins `Endos cleaned this answer before you got it.` and carries the call id.
 

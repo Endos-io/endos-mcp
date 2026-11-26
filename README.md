@@ -25,12 +25,13 @@
 ## Overview
 
 **Endos MCP** is verified execution and commerce infrastructure for AI agents. It sits between an
-AI agent and external MCP tools or services—verifying outbound requests, sanitizing responses,
-holding write calls to connected tools for the owner's yes, and pausing unfamiliar destinations
-or changed tools for explicit human approval.
+AI agent and external MCP tools or services. On the Standard plan, it verifies outbound requests,
+sanitizes responses, holds write calls to connected tools for the owner's yes, and pauses
+unfamiliar destinations or changed tools for explicit human approval. On the Free plan, it shows
+the agents' calls and answers without checking, cleaning or holding them.
 
 - **Hosted MCP Endpoint:** `https://app.endos.io/mcp` (Streamable HTTP, MCP `2025-03-26`+)
-- **Authentication:** OAuth 2.1 with PKCE (`S256` only) and rotating refresh tokens
+- **Authentication:** OAuth with PKCE (`S256` only) and rotating refresh tokens
 - **Canonical Agent Setup:** `https://endos.io/llms.txt`
 
 This repository holds Endos MCP's public documentation, setup files and skills. The server runs as
@@ -81,12 +82,16 @@ and an active plan. None of them sends, approves, releases, changes or deletes a
 
 ## Human-in-the-Loop & Commerce Controls
 
-- **Owner-Only Approval:** The owner approves each new app at sign-in, and new destinations and
-  changed tools are held until the owner approves them. Agents cannot self-approve.
+These controls are on the Standard plan, except approving each app at sign-in, which applies on
+both plans.
+
+- **Owner-Only Approval:** The owner approves each new app at sign-in, and, on the Standard plan,
+  new destinations and changed tools are held until the owner approves them. Agents cannot
+  self-approve.
 - **Connected Tool Logins:** For online tools with OAuth sign-in (for example Stripe or Shopify
-  MCPs), the owner connects the account; Endos seals the tokens and adds them only after its
-  checks, so the agent is not given them. Each write call to a connected tool is held for the
-  owner's yes.
+  MCPs), the owner connects the account; Endos seals the tokens, so the agent is not given them.
+  On the Standard plan, Endos adds them only after its checks, and each write call to a
+  connected tool is held for the owner's yes.
 - **Audit Logs:** Retains 90 days of action metadata exportable as CSV or JSON.
 
 ## Local Helper
@@ -124,8 +129,8 @@ Details: https://endos.io/pricing
 
 ## Limits
 
-- Endos checks calls routed through it, and refuses recognized forms of sensitive data, not every
-  possible form.
+- On the Standard plan, Endos checks calls routed through it, and refuses recognized forms of
+  sensitive data, not every possible form. On the Free plan, it does not check calls.
 - Online tools that need a plain API key are not supported yet; there is no approval by amount.
 - `endos_check_before_sending` takes up to 100,000 characters, and Endos limits how often it can
   be used.

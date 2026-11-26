@@ -5,8 +5,9 @@ description: Covers endos_list_held_items, which lists each hold of this agent t
 
 # Held items and changed tools
 
-Some things Endos MCP stops are kept for the owner's decision. Two read-only
-tools show them.
+On the Standard plan, some things Endos MCP stops are kept for the owner's
+decision. Two read-only tools show them. On the Free plan, Endos holds
+nothing.
 
 ## Held items
 
@@ -16,8 +17,9 @@ tool call that needs approval, a call to a destination the owner has not
 approved yet, or a tool or connection that changed since approval. It suits
 seeing what still waits after Endos held a call.
 
-- For a tool whose account the owner connected with OAuth sign-in, each write
-  call is held for the owner's yes; one yes sends that call once.
+- On the Standard plan, for a tool whose account the owner connected with
+  OAuth sign-in, each write call is held for the owner's yes; one yes sends
+  that call once.
 - `limit` sets how many are shown: 1 to 50, default 20.
 - Each line gives when it was held, when the hold expires, why, and its hold
   id.
