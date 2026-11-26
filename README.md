@@ -1,6 +1,8 @@
 # Endos MCP
 
-[![Endos MCP MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.endos/endos-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.endos/endos-mcp)
+[![Endos MCP MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.endos/endos-mcp/badges/score.svg)]
+
+(https://glama.ai/mcp/connectors/io.endos/endos-mcp)
 
 ## Overview
 
