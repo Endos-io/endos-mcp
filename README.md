@@ -20,8 +20,9 @@
 <p align="center">
   <a href="https://glama.ai/mcp/connectors/io.endos/endos-mcp"><img src="https://glama.ai/mcp/connectors/io.endos/endos-mcp/badges/score.svg" alt="Endos MCP MCP connector – tool definition quality and endpoint health on Glama"></a>
   <a href="https://mcpi.app/servers/endos-mcp"><img src="https://mcpi.app/servers/endos-mcp/badge.svg" alt="MCP status"></a>
-  <a href="https://lobehub.com/mcp/endos-io-endos-mcp"><img src="https://lobehub.com/badge/mcp/endos-io-endos-mcp" alt="MCP Badge"></a>
 </p>
+
+[![MCP Badge](https://lobehub.com/badge/mcp/endos-io-endos-mcp)](https://lobehub.com/mcp/endos-io-endos-mcp)
 
 ## Overview
 
