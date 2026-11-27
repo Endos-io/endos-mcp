@@ -57,24 +57,34 @@ a hosted service; its source code is private and is not part of this repository.
 
 ## One-click setup
 
-Pick your app below. Each button opens your app's own install or connector screen; you then sign
+Pick your app below. Most buttons open your app's own install or connector screen; you then sign
 in, and the owner approves the agent.
 
 <table>
   <tr>
-    <td align="center" width="25%">
+    <td align="center" width="33%">
       <a href="https://claude.ai/customize/connectors"><img src="https://img.shields.io/badge/Claude-d97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add to Claude"><br><b>Add to Claude</b></a><br>
       <sub>Opens Claude's connectors: <b>Add</b> → <b>Add custom connector</b>, then paste <code>https://app.endos.io/mcp</code>.</sub>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="33%">
       <a href="https://cursor.com/en/install-mcp?name=endos-mcp&config=eyJ1cmwiOiJodHRwczovL2FwcC5lbmRvcy5pby9tY3AifQ=="><img src="https://img.shields.io/badge/Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Add to Cursor"><br><b>Add to Cursor</b></a><br>
       <sub>Adds the online connection to Cursor.</sub>
     </td>
-    <td align="center" width="25%">
+    <td align="center" width="33%">
       <a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522endos-mcp%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapp.endos.io%252Fmcp%2522%257D"><img src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge" alt="Add to VS Code"><br><b>Add to VS Code</b></a><br>
       <sub>Opens VS Code's MCP install review screen.</sub>
     </td>
-    <td align="center" width="25%">
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://chatgpt.com"><img src="https://img.shields.io/badge/ChatGPT-10a37f?style=for-the-badge" alt="Add to ChatGPT"><br><b>Add to ChatGPT</b></a><br>
+      <sub>Opens ChatGPT: <b>Plugins</b> → <b>+</b> → <b>Add custom MCP server</b>, then paste <code>https://app.endos.io/mcp</code>. Full MCP needs a Business or Enterprise/Edu plan.</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="#supported-apps"><img src="https://img.shields.io/badge/Codex-000000?style=for-the-badge" alt="Add to Codex"><br><b>Add to Codex</b></a><br>
+      <sub>Add <code>[mcp_servers.endos]</code> with <code>url = "https://app.endos.io/mcp"</code> to <code>~/.codex/config.toml</code>, then run <code>codex mcp login endos</code>.</sub>
+    </td>
+    <td align="center" width="33%">
       <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-6b7280?style=for-the-badge" alt="Install the Local Helper"><br><b>Install the Local Helper</b></a><br>
       <sub>For tools on your own computer (macOS, Linux).</sub>
     </td>
