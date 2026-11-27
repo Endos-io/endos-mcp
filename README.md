@@ -14,7 +14,7 @@
 </p>
 <p align="center">
   <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-macOS%20%7C%20Linux-6b7280" alt="Local Helper: macOS and Linux"></a>
-  <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper%20apps-Claude%20Desktop%20%7C%20Claude%20Code%20%7C%20Cursor-6b7280" alt="Local Helper apps: Claude Desktop, Claude Code, Cursor"></a>
+  <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper%20apps-Claude%20Desktop%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20ChatGPT%20desktop%20%7C%20Codex-6b7280" alt="Local Helper apps: Claude Desktop, Claude Code, Cursor, ChatGPT desktop, Codex"></a>
   <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper%20payments-x402%20%C2%B7%20USDC%20on%20Base-6b7280" alt="Local Helper payments: x402, USDC on Base"></a>
 </p>
 <p align="center">
@@ -200,7 +200,8 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 ## Local Helper
 
 For agents that run tools on your own computer, Endos also offers a Local Helper, for Claude
-Desktop, Claude Code and Cursor on macOS and Linux. On the Standard plan, it checks calls to local
+Desktop, Claude Code, Cursor, the ChatGPT desktop app and Codex on macOS and Linux. ChatGPT desktop
+and Codex are not yet tested with it. On the Standard plan, it checks calls to local
 MCP tools, and for x402 web payments in USDC on Base it checks the payee and amount, and keeps
 each agent within a daily spending cap when the owner sets one. It installs on either plan.
 
