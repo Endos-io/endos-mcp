@@ -128,8 +128,8 @@ with OAuth sign-in, the owner connects its account there).
 
 1. Open **Customize → Connectors**, then **Add → Add custom connector**.
 2. Enter the endpoint URL: `https://app.endos.io/mcp`, then **Add** and **Connect**.
-3. Complete OAuth sign-in. On the sign-in page, the owner checks the app and presses **Allow**,
-   choosing an existing agent or a new one.
+3. Sign in. On the **Allow this app to use Endos?** page, the owner checks the app, chooses an
+   existing agent or a new one, and presses **Allow**. Then go back to the app.
 4. Remove the guarded tools' own direct connectors, so the agent cannot reach them around Endos.
 
 A connection lasts up to 30 days and ends after 7 idle days.
@@ -144,7 +144,7 @@ without bypassing owner approvals:
 | :--- | :--- |
 | `endos_get_status` | Returns approval state, active verification modes, pending holds, and the last tool list taken. |
 | `endos_list_held_items` | Lists each hold awaiting the owner's decision (paused calls, new destinations, changed tools), newest first, with its expiry and hold id. |
-| `endos_check_before_sending` | Dry-runs outbound text before transmission against Endos's outgoing check. |
+| `endos_check_before_sending` | Dry-runs outbound text against Endos's outgoing check, on the Standard plan and its trial. On Free, it says how to try Standard. |
 | `endos_explain_refusal` | Explains why a call was refused, held or withheld, and what to change; it does not show the blocked value. |
 | `endos_get_cleaning_report` | Shows counts by category of hidden instructions or sensitive items removed from responses. |
 | `endos_list_connections` | Lists connected downstream services, whether each worked at the last check, its tool count, and the names of its usable tools. |
@@ -240,6 +240,7 @@ that load skills:
   until the owner renews or moves to Free.
 - **A tool is missing:** `endos_list_connections` shows each connection and its usable tools;
   `endos_list_changed_tools` shows tools held after a change (Standard plan).
+- **New tools don't appear after you add a connection:** reconnect your app.
 - **A call was refused or held:** when the answer shows a call id, `endos_explain_refusal`
   explains it from that id. Some answers, such as a changed tool that is held or a tool whose
   account is not connected, show no call id; their text says what to do.
