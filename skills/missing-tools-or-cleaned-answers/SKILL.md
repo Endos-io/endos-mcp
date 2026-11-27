@@ -10,16 +10,20 @@ description: Covers what Endos MCP's tools show when a tool seems missing or a c
 Three read-only tools help find out why.
 
 - `endos_list_connections` lists the services connected behind Endos for this
-  agent, with each connection's id and, for one that listed, how many tools it
+  agent, with each connection's id, its name when Endos can show it (often the
+  host), and, for one that listed, how many tools it
   showed and the names of its usable tools: the ones the last tool list showed
   this agent, so not held, hidden or refused. Online, it shows whether each one
   worked at the last check; it does not test it again. In the Local Helper, it
   shows whether each one is running, stopped or could not start, or is refused
-  or held. A connection listed
+  or held. A connection that did not list gets one short reason, for example
+  sign-in expired, not answering, or wrong address (often a missing `/mcp`).
+  A connection listed
   before Endos kept tool names shows `names after the next tool list` in place
   of names. A tool whose name Endos cannot show is counted but not named. It
-  shows no addresses or keys.
-- `endos_get_status` gives one summary of the whole setup, including whether
+  shows no full addresses or keys.
+- `endos_get_status` gives one summary of the whole setup, including each
+  failing connection with its reason, whether
   the owner approved the agent, and when the last tool list was taken and how
   many tools it found.
 - `endos_list_changed_tools` names only the held changed tools: the ones that
