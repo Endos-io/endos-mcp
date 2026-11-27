@@ -10,7 +10,15 @@
   <a href="https://endos.io/llms.txt"><img src="https://img.shields.io/badge/Transport-Streamable%20HTTP-000000" alt="Transport: Streamable HTTP"></a>
   <a href="https://endos.io/llms.txt"><img src="https://img.shields.io/badge/Auth-OAuth%20%2B%20PKCE%20S256-2ea44f" alt="Auth: OAuth with PKCE (S256)"></a>
   <a href="https://endos.io"><img src="https://img.shields.io/badge/Hosting-Endos%20Cloud-0e7490" alt="Hosting: Endos Cloud"></a>
+</p>
+<p align="center">
   <a href="#claude-web-desktop--mobile"><img src="https://img.shields.io/badge/Works%20with-Claude-d97757" alt="Works with Claude"></a>
+  <a href="#supported-apps"><img src="https://img.shields.io/badge/Works%20with-Claude%20Code-d97757" alt="Works with Claude Code"></a>
+  <a href="#supported-apps"><img src="https://img.shields.io/badge/Works%20with-Cursor-000000" alt="Works with Cursor"></a>
+  <a href="#supported-apps"><img src="https://img.shields.io/badge/Works%20with-VS%20Code-007ACC" alt="Works with VS Code"></a>
+  <a href="#supported-apps"><img src="https://img.shields.io/badge/Works%20with-Gemini%20CLI-4285F4" alt="Works with Gemini CLI"></a>
+  <a href="#supported-apps"><img src="https://img.shields.io/badge/Works%20with-Codex-10a37f" alt="Works with Codex"></a>
+  <a href="#supported-apps"><img src="https://img.shields.io/badge/Works%20with-ChatGPT-10a37f" alt="Works with ChatGPT"></a>
 </p>
 <p align="center">
   <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-macOS%20%7C%20Linux-6b7280" alt="Local Helper: macOS and Linux"></a>
@@ -21,8 +29,11 @@
   <a href="https://glama.ai/mcp/connectors/io.endos/endos-mcp"><img src="https://glama.ai/mcp/connectors/io.endos/endos-mcp/badges/score.svg" alt="Endos MCP MCP connector – tool definition quality and endpoint health on Glama"></a>
   <a href="https://mcpi.app/servers/endos-mcp"><img src="https://mcpi.app/servers/endos-mcp/badge.svg" alt="MCP status"></a>
 </p>
+<div align="center">
 
 [![MCP Badge](https://lobehub.com/badge/mcp/endos-io-endos-mcp)](https://lobehub.com/mcp/endos-io-endos-mcp)
+
+</div>
 
 ## Overview
 
