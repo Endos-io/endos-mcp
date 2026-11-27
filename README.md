@@ -255,8 +255,9 @@ that load skills:
   30 days; about 1,000 calls a month are saved in full. On the Free plan, Endos does not check or
   stop what your agents send: secrets and personal information in a call reach the tool as the
   agent wrote them.
-- **Standard:** £20 per user per month, one owner. Everything in Free, and Endos checks each call
-  before it leaves.
+- **Standard:** £20 per user per month, after a 14-day free trial, one owner. Everything in Free,
+  and Endos checks each call before it leaves. The trial is for owners who have not subscribed
+  before.
 - **Enterprise:** contact@endos.io
 
 Details: https://endos.io/pricing
