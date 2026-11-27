@@ -13,7 +13,9 @@ Three read-only tools help find out why.
   agent, with each connection's id and, for one that listed, how many tools it
   showed and the names of its usable tools: the ones the last tool list showed
   this agent, so not held, hidden or refused. Online, it shows whether each one
-  worked at the last check; it does not test it again. A connection listed
+  worked at the last check; it does not test it again. In the Local Helper, it
+  shows whether each one is running, stopped or could not start, or is refused
+  or held. A connection listed
   before Endos kept tool names shows `names after the next tool list` in place
   of names. A tool whose name Endos cannot show is counted but not named. It
   shows no addresses or keys.
