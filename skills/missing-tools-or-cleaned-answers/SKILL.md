@@ -13,17 +13,19 @@ Three read-only tools help find out why.
   agent, with each connection's id and, for one that listed, how many tools it
   showed and the names of its usable tools: the ones the last tool list showed
   this agent, so not held, hidden or refused. Online, it shows whether each one
-  worked at the last check; it does not test it again. In the Local Helper, it
-  shows whether each one is running, stopped or could not start, or is refused
-  or held. A connection that did not list gets one short reason, for example
+  worked at the last check; it does not test it again. Online, it also shows
+  each connection's name beside its id when the name is plain (often the
+  host), and a connection that did not list gets one short reason, for example
   sign-in expired, not answering, or wrong address (often a missing `/mcp`).
-  A connection listed
+  In the Local Helper, it shows whether each one is running, stopped or could
+  not start, or is refused or held. A connection listed
   before Endos kept tool names shows `names after the next tool list` in place
   of names. A tool whose name Endos cannot show is counted but not named. It
-  shows no addresses or keys.
+  shows no full addresses or keys.
 - `endos_get_status` gives one summary of the whole setup, including whether
   the owner approved the agent, and when the last tool list was taken and how
-  many tools it found.
+  many tools it found. Online, it also lists each connection that was not
+  listed, with its reason.
 - `endos_list_changed_tools` names only the held changed tools: the ones that
   are new or changed since the owner approved them, by connection id and tool
   name. On the Standard plan, a tool used before that is no longer available

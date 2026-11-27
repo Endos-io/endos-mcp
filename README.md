@@ -158,7 +158,7 @@ without bypassing owner approvals:
 | `endos_check_before_sending` | Dry-runs outbound text against Endos's outgoing check, on the Standard plan and its trial. On Free, it says how to try Standard. |
 | `endos_explain_refusal` | Explains why a call was refused, held or withheld, and what to change; it does not show the blocked value. |
 | `endos_get_cleaning_report` | Shows counts by category of hidden instructions or sensitive items removed from responses. |
-| `endos_list_connections` | Lists connected downstream services by id, whether each worked at the last check, its tool count and usable tools, and a short reason when one failed. |
+| `endos_list_connections` | Lists connected downstream services by id and name, whether each worked at the last check, its tool count and usable tools, and a short reason when one failed (online). |
 | `endos_list_changed_tools` | Lists new or modified tools held pending owner re-approval, by connection id and tool name (names only, no diffs). |
 <!-- tools:end -->
 
