@@ -94,8 +94,8 @@ Claude Code on Claude models.
 2. Add a tool on your Endos pages (**Your online tools → Add a tool**), then reconnect your app.
 3. Make one ordinary call with that tool, and check that it appears on your Endos pages.
 
-Ergo and Claude Code often remove or block an obvious key before it is sent, so you may not see
-Endos refuse one. To see Endos's check directly, ask the agent to run
+In auto mode, Claude Code's own check can block an obvious key before it is sent, so you may
+not see Endos refuse one. To see Endos's check directly, ask the agent to run
 `endos_check_before_sending` on text containing a made-up key, for example `ghp_` followed by
 36 random letters and digits. On Standard, it answers that a real call would be refused. Do not
 use a real key.

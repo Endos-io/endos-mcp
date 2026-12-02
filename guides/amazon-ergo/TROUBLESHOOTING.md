@@ -32,8 +32,6 @@ Problems seen while testing on 2 December 2026, and what fixed them.
   is Claude Code's check: Endos has no record of the call, and `endos_explain_refusal` has
   nothing to explain. A refusal from Endos says "Endos refused this call" and gives an Endos
   call id.
-- **The model leaves a key out by itself.** Ergo sometimes removes a key from a call before
-  sending it, so nothing reaches Endos to refuse. Whether it does varies from try to try.
 
 ## Other
 
