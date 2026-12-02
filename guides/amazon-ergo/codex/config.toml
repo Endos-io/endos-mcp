@@ -1,0 +1,21 @@
+# Codex on Amazon Ergo through OpenRouter, with Endos MCP.
+# Tested with Codex 0.154.0 on 2 December 2026.
+# No key is stored here. Codex reads your OpenRouter key from OPENROUTER_API_KEY,
+# which you set in your terminal.
+
+model_provider = "openrouter"
+model = "amazon/ergo-1.0"
+model_reasoning_effort = "medium"  # Ergo always reasons; "none" is refused
+web_search = "disabled"            # Ergo does not support Codex's built-in web search
+
+[model_providers.openrouter]
+name = "openrouter"
+base_url = "https://openrouter.ai/api/v1"
+env_key = "OPENROUTER_API_KEY"
+wire_api = "responses"
+
+# Endos MCP. Sign in with: codex mcp login endos
+# No oauth_resource line: Codex 0.154.0 sends "resource" by itself, and with the line it sends it
+# twice, which Endos refuses ("sent more than once").
+[mcp_servers.endos]
+url = "https://app.endos.io/mcp"

@@ -1,0 +1,25 @@
+# Codex on Amazon Ergo through Amazon Bedrock, with Endos MCP.
+# NOT TESTED BY US end to end. The model settings are from Amazon's page
+# "Use Amazon Ergo-1.0 with coding tools":
+# https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html
+# No key is stored here. Codex reads a Bedrock API key from AWS_BEARER_TOKEN_BEDROCK,
+# which you set in your terminal.
+#
+# Ergo is served on Bedrock's bedrock-runtime endpoint through an inference profile ID
+# (global. or us.). Codex's built-in "amazon-bedrock" provider answered 404 for every Ergo ID
+# in our test, so this file uses a custom provider instead.
+
+model = "global.amazon.ergo-1.0"
+model_provider = "bedrock-runtime"
+model_reasoning_effort = "medium"
+web_search = "disabled"
+
+[model_providers.bedrock-runtime]
+name = "Amazon Bedrock"
+base_url = "https://bedrock-runtime.us-west-2.amazonaws.com/openai/v1"  # your region
+env_key = "AWS_BEARER_TOKEN_BEDROCK"
+wire_api = "responses"
+
+# Endos MCP. Sign in with: codex mcp login endos
+[mcp_servers.endos]
+url = "https://app.endos.io/mcp"

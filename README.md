@@ -139,6 +139,8 @@ Endos MCP works with apps that support remote MCP servers with OAuth sign-in. Th
 It does not work with AI apps that run inside a web page. For tools on your own computer, use the
 [Local Helper](#local-helper).
 
+Guide: [Amazon Ergo in Codex and Claude Code](guides/amazon-ergo/), tested through OpenRouter.
+
 ## Before you connect
 
 The owner picks a plan at https://endos.io/pricing (Free, or Standard for the checks) and adds the
