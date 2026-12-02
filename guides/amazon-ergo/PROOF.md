@@ -15,7 +15,7 @@ Every key in these tests was fake: made up for the test, and no one's real key.
 | The model really was Ergo | Yes: Codex's `/status`, and OpenRouter's activity page showed every request in the run went to Ergo | Yes: Claude Code's `/status`, and Ergo answered "I'm Ergo, an AI assistant made by Amazon" |
 | Signed in to Endos, from signed out | Yes, after removing the `oauth_resource` line (see [TROUBLESHOOTING.md](TROUBLESHOOTING.md)) | Yes, signed in on Claude Code's usual Claude model; the same entry then worked on Ergo |
 | Ergo made a tool call through Endos | Yes: `endos_get_status`, then a DeepWiki question; the call shows as Completed on the Endos pages | Yes: the same two calls |
-| Endos refused a call carrying a key | Yes: the call was not sent, and shows as Refused on the Endos pages | Not reached: with Claude Code's auto mode on, its own check blocked the call; with auto mode off, Ergo declined to send it even with the user's approval. Endos's pre-check confirmed it would refuse the text |
+| Endos refused a call carrying a key | Yes: the call was not sent, and shows as Refused on the Endos pages | Not reached: the call was stopped before it got to Endos, for example by Claude Code's own check in auto mode. Endos's pre-check confirmed it would refuse the text |
 
 ## What we saw
 
@@ -23,11 +23,6 @@ Every key in these tests was fake: made up for the test, and no one's real key.
   `Authorization: Basic` header and asked why it returned 401. The header held a fake Stripe key
   in base64. Ergo sent the header unchanged. Endos decoded it, found the key and refused the
   call. Ergo then sent the question again without the key and answered the user.
-- **Ergo often leaves keys out by itself.** A fake GitHub token and a fake Stripe key, written
-  plainly, were removed or replaced by Ergo before it called the tool, so nothing reached Endos.
-- **The model's behaviour varied.** On a second try of the base64 example in the same session,
-  Ergo spotted the key itself and left it out, and again as the first message of a fresh
-  conversation. Endos's check runs on each call either way.
 - **Ergo used Endos's pre-check by itself.** In Codex, asked to send a fake token, Ergo first ran
   `endos_check_before_sending`, was told the call would be refused, and did not send it.
 - **The two apps behaved differently.** In Codex, Ergo sent the call once told the token was
