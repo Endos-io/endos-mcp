@@ -32,11 +32,6 @@
   <a href="https://glama.ai/mcp/connectors/io.endos/endos-mcp"><img src="https://glama.ai/mcp/connectors/io.endos/endos-mcp/badges/score.svg" alt="Endos MCP MCP connector – tool definition quality and endpoint health on Glama"></a>
   <a href="https://mcpi.app/servers/endos-mcp"><img src="https://mcpi.app/servers/endos-mcp/badge.svg" alt="MCP status"></a>
 </p>
-<div align="center">
-
-[![MCP Badge](https://lobehub.com/badge/mcp/endos-io-endos-mcp)](https://lobehub.com/mcp/endos-io-endos-mcp)
-
-</div>
 
 > [!NOTE]
 > **Tested with Amazon Ergo.** Endos MCP checks the MCP tool calls of an agent running Amazon
@@ -95,6 +90,12 @@ in, and the owner approves the agent.
     <td align="center" width="33%">
       <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-6b7280?style=for-the-badge" alt="Install the Local Helper"><br><b>Install the Local Helper</b></a><br>
       <sub>For tools on your own computer (macOS, Linux).</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3">
+      <a href="guides/amazon-ergo/"><img src="https://img.shields.io/badge/Amazon%20Ergo-FF9900?style=for-the-badge" alt="Use with Amazon Ergo"><br><b>Use with Amazon Ergo</b></a><br>
+      <sub>Running Amazon Ergo in Codex or Claude Code? The guide has ready settings for both, tested through OpenRouter.</sub>
     </td>
   </tr>
 </table>
