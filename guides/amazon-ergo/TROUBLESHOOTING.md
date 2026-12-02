@@ -22,6 +22,8 @@ Problems seen while testing on 2 December 2026, and what fixed them.
 - **Claude Code shows `endos` as authenticated with only 7 tools.** Those are Endos's own tools,
   which an app can list before sign-in. In `/mcp`, choose **Clear authentication**, then
   **Authenticate**.
+- **Your claude.ai Endos connector disappears in Claude Code.** Claude Code hides it while a
+  project entry with the same address exists. Harmless: the project entry is the one in use.
 
 ## A call stopped, but not by Endos
 

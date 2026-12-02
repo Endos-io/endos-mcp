@@ -62,23 +62,30 @@ for an Endos one.
 
 ## 3. Claude Code
 
-Anthropic does not support running Claude Code on models other than Claude, so this set-up can
-stop working with any Claude Code update. On 2 December 2026 it worked with Claude Code 2.1.334.
-Endos works the same way with Claude Code on Claude models.
+Anthropic does not support using Claude Code with models other than Claude through a gateway
+such as OpenRouter, so this set-up can stop working with any Claude Code update. On 2 December
+2026 it worked with Claude Code 2.1.334, tool calls included. Endos works the same way with
+Claude Code on Claude models.
 
-1. Start Claude Code on Ergo with [claude-code/claude-on-ergo.sh](claude-code/claude-on-ergo.sh).
-   It sets OpenRouter as the model address for that one launch; your usual `claude` is
-   unchanged. It reads your key from `OPENROUTER_API_KEY` and stores no key.
-2. Add Endos, in your project folder:
+1. Add Endos, in your project folder:
 
    ```sh
-   claude mcp add --transport http endos https://app.endos.io/mcp
+   claude mcp add --transport http --scope project endos https://app.endos.io/mcp
    ```
 
-3. In Claude Code, run `/mcp`, choose `endos`, then **Authenticate**.
-4. Sign in with your email link in the same browser. On **Allow this app to use Endos?**, check
-   that it says Claude Code, from claude.ai, sending you back to localhost. Choose **A new agent
-   for this app** and press **Allow**.
+   This writes `.mcp.json` in that folder. When Claude Code first starts there, choose **Use
+   this MCP server**.
+2. Sign in. In Claude Code, run `/mcp`, choose `endos`, then **Authenticate**. Sign in with your
+   email link in the same browser. On **Allow this app to use Endos?**, check that it says Claude
+   Code, from claude.ai, sending you back to localhost. Choose **A new agent for this app** and
+   press **Allow**. In the test, this sign-in was done on Claude Code's usual Claude model
+   (2.1.286), and the signed-in entry was then used on Ergo. The sign-in is between Claude Code
+   and Endos, not the model.
+3. Start Claude Code on Ergo with [claude-code/claude-on-ergo.sh](claude-code/claude-on-ergo.sh),
+   in the same folder. It sets OpenRouter as the model address for that one launch; your usual
+   `claude` is unchanged. It reads your key from `OPENROUTER_API_KEY` and stores no key. In that
+   launch, OpenRouter bills the usage, not your Claude plan, and your claude.ai connectors are
+   off (Claude Code shows a warning).
 
 ## 4. Check it works
 
@@ -87,6 +94,8 @@ Endos works the same way with Claude Code on Claude models.
 2. Add a tool on your Endos pages (**Your online tools → Add a tool**), then reconnect your app.
 3. Make one ordinary call with that tool, and check that it appears on your Endos pages.
 
-To see a refusal on Standard, ask the agent to send a made-up key to a tool. A fake key made
-for the purpose is enough, for example `ghp_` followed by 36 random letters and digits. Do not
+Ergo and Claude Code often remove or block an obvious key before it is sent, so you may not see
+Endos refuse one. To see Endos's check directly, ask the agent to run
+`endos_check_before_sending` on text containing a made-up key, for example `ghp_` followed by
+36 random letters and digits. On Standard, it answers that a real call would be refused. Do not
 use a real key.
