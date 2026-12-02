@@ -136,11 +136,11 @@ Endos MCP works with apps that support remote MCP servers with OAuth sign-in. Th
 | App | How to connect | Tested with Endos MCP |
 | :--- | :--- | :--- |
 | Claude (web, desktop, mobile) | **Customize → Connectors → Add → Add custom connector**, paste the address, then **Add** and **Connect** | Yes |
-| Claude Code | `claude mcp add --transport http endos https://app.endos.io/mcp`, then `/mcp` to sign in | Not yet |
+| Claude Code | `claude mcp add --transport http endos https://app.endos.io/mcp`, then `/mcp` to sign in | Yes |
 | Cursor | The **Add to Cursor** button above | Not yet |
 | VS Code | The **Add to VS Code** button above | Not yet |
 | Gemini CLI | `gemini mcp add --transport http endos https://app.endos.io/mcp`; sign-in starts on first use, or with `/mcp auth endos` | Not yet |
-| Codex | Add `[mcp_servers.endos]` with `url = "https://app.endos.io/mcp"` to its config, then `codex mcp login endos` | Not yet |
+| Codex | Add `[mcp_servers.endos]` with `url = "https://app.endos.io/mcp"` to its config, then `codex mcp login endos` | Yes |
 | ChatGPT | **Plugins → + → Add custom MCP server**, paste the address. Full MCP needs a Business or Enterprise/Edu plan | Not yet |
 | Any other app | Add `https://app.endos.io/mcp` as a remote (Streamable HTTP) server. [`mcp.json`](mcp.json) holds that single connection | |
 
