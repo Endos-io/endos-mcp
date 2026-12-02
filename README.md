@@ -21,6 +21,9 @@
   <a href="#supported-apps"><img src="https://img.shields.io/badge/Works%20with-ChatGPT-10a37f" alt="Works with ChatGPT"></a>
 </p>
 <p align="center">
+  <a href="guides/amazon-ergo/"><img src="https://img.shields.io/badge/Tested%20with-Amazon%20Ergo%20in%20Codex%20%7C%20Claude%20Code-FF9900" alt="Tested with Amazon Ergo in Codex and Claude Code"></a>
+</p>
+<p align="center">
   <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-macOS%20%7C%20Linux-6b7280" alt="Local Helper: macOS and Linux"></a>
   <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper%20apps-Claude%20Desktop%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20ChatGPT%20desktop%20%7C%20Codex-6b7280" alt="Local Helper apps: Claude Desktop, Claude Code, Cursor, ChatGPT desktop, Codex"></a>
   <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper%20payments-x402%20%C2%B7%20USDC%20on%20Base-6b7280" alt="Local Helper payments: x402, USDC on Base"></a>
@@ -34,6 +37,11 @@
 [![MCP Badge](https://lobehub.com/badge/mcp/endos-io-endos-mcp)](https://lobehub.com/mcp/endos-io-endos-mcp)
 
 </div>
+
+> [!NOTE]
+> **Tested with Amazon Ergo.** Endos MCP checks the MCP tool calls of an agent running Amazon
+> Ergo in Codex and in Claude Code. Tested through OpenRouter on 2 December 2026.
+> [Set-up guide and test results](guides/amazon-ergo/)
 
 ## Overview
 
