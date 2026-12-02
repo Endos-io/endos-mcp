@@ -9,9 +9,9 @@ description: Covers endos_check_before_sending, which runs Endos MCP's outgoing 
 plans to send, without sending it. It suits a message or document that may be
 refused when it goes out through a real call.
 
-The check runs on the Standard plan and during its 14-day free trial. On the
+The check runs on the Standard plan, including its free first month. On the
 Free plan, the tool does not check the text. Its answer says checking is part
-of the Standard plan, and how to try Standard free for 14 days.
+of the Standard plan, and how to try it.
 
 ## Input
 
