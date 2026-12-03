@@ -35,7 +35,7 @@
 
 > [!NOTE]
 > **Tested with Amazon Ergo.** Endos MCP checks the MCP tool calls of an agent running Amazon
-> Ergo in Codex and in Claude Code. Tested through OpenRouter on 2 December 2026.
+> Ergo in Codex and in Claude Code. Tested through OpenRouter on 2 and 3 December 2026.
 > [Set-up guide and test results](guides/amazon-ergo/)
 
 ## Overview
