@@ -24,7 +24,7 @@
   <a href="guides/amazon-ergo/"><img src="https://img.shields.io/badge/Tested%20with-Amazon%20Ergo%20in%20Codex%20%7C%20Claude%20Code-FF9900" alt="Tested with Amazon Ergo in Codex and Claude Code"></a>
 </p>
 <p align="center">
-  <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-macOS%20%7C%20Linux-6b7280" alt="Local Helper: macOS and Linux"></a>
+  <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-macOS%20%7C%20Linux%20%7C%20Windows-6b7280" alt="Local Helper: macOS, Linux and Windows"></a>
   <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper%20apps-Claude%20Desktop%20%7C%20Claude%20Code%20%7C%20Cursor%20%7C%20ChatGPT%20desktop%20%7C%20Codex-6b7280" alt="Local Helper apps: Claude Desktop, Claude Code, Cursor, ChatGPT desktop, Codex"></a>
   <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper%20payments-x402%20%C2%B7%20USDC%20on%20Base-6b7280" alt="Local Helper payments: x402, USDC on Base"></a>
 </p>
@@ -89,7 +89,7 @@ in, and the owner approves the agent.
     </td>
     <td align="center" width="33%">
       <a href="https://endos.io/install"><img src="https://img.shields.io/badge/Local%20Helper-6b7280?style=for-the-badge" alt="Install the Local Helper"><br><b>Install the Local Helper</b></a><br>
-      <sub>For tools on your own computer (macOS, Linux).</sub>
+      <sub>For tools on your own computer (macOS, Linux, Windows).</sub>
     </td>
   </tr>
   <tr>
@@ -108,7 +108,7 @@ Most AI agents can set up the connection themselves. For online tools, paste thi
 Set up Endos MCP for this agent using the official setup guide at https://endos.io/llms.txt and the MCP server URL https://app.endos.io/mcp. Then start the Endos MCP sign-in so I can approve this agent.
 ```
 
-For tools on this computer (macOS or Linux):
+For tools on this computer (macOS, Linux or Windows):
 
 ```text
 Install the Endos MCP Local Helper on this device using the official agent guide at https://endos.io/install-agent.md. Ask me before running anything, then start the approval so I can approve this agent.
@@ -232,9 +232,9 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 ## Local Helper
 
 For agents that run tools on your own computer, Endos also offers a Local Helper, for Claude
-Desktop, Claude Code, Cursor, the ChatGPT desktop app and Codex on macOS and Linux. Support for
-the ChatGPT desktop app and Codex came in helper 0.1.5, and is not yet tested in those apps. On the
-Standard plan, it checks calls to local
+Desktop, Claude Code, Cursor, the ChatGPT desktop app and Codex on macOS, Linux and Windows
+(x86_64). Support for the ChatGPT desktop app and Codex came in helper 0.1.5, and is not yet
+tested in those apps. On the Standard plan, it checks calls to local
 MCP tools, and for x402 web payments in USDC on Base it checks the payee and amount, and keeps
 each agent within a daily spending cap when the owner sets one. It installs on either plan.
 
@@ -244,9 +244,15 @@ Install it with one command:
 curl -fsSL https://endos.io/install.sh | sh
 ```
 
+On Windows, in PowerShell:
+
+```powershell
+irm https://endos.io/install.ps1 | iex
+```
+
 The installer finds the supported apps on this computer, checks the download before running it,
 and sets up the local MCP programs it finds. Then the owner opens the approval link, signs in,
-enters the code shown in Terminal and presses **Approve**.
+enters the code shown in the terminal and presses **Approve**.
 
 Step-by-step guide: https://endos.io/install-human · Agent guide: https://endos.io/install-agent.md
 
