@@ -32,5 +32,3 @@ Every key in these tests was fake: made up for the test, and no one's real key.
 
 - Ergo through Amazon Bedrock end to end.
 - The Local Helper, with either app.
-- Tools that need their own sign-in.
-- Long sessions (sign-in refresh) and agents with many tools.
