@@ -20,6 +20,36 @@ An Amazon Ergo agent in Codex, reached through OpenRouter, tried to send a fake 
 an MCP tool call. Endos refused the call before it left, and the agent retried without the key.
 The key in the clip is made up. Ergo's own text calls it a live credential, but it is not one.
 
+If this guide is useful, a ⭐ on the repo helps others find it.
+
+## Quick start
+
+First, check that Ergo answers in your app ([step 1](#1-get-ergo-working-in-your-app-first)).
+
+1. Add Endos to your app.
+   - **Codex:** add this to `~/.codex/config.toml`, then run `codex mcp login endos`.
+
+     ```toml
+     [mcp_servers.endos]
+     url = "https://app.endos.io/mcp"
+     ```
+
+   - **Claude Code:** in your project folder, run the command below. Then in Claude Code, run
+     `/mcp`, choose `endos`, then **Authenticate**.
+
+     ```sh
+     claude mcp add --transport http --scope project endos https://app.endos.io/mcp
+     ```
+
+2. Sign in with your email link. Choose **A new agent for this app** and press **Allow**.
+3. Start your app on Ergo. For Claude Code, use
+   [claude-code/claude-on-ergo.sh](claude-code/claude-on-ergo.sh).
+4. Ask your agent: "Run endos_get_status and tell me what it says." The call then shows on your
+   Endos pages.
+
+The full steps, with what each page should say: [Codex](#2-codex) and
+[Claude Code](#3-claude-code).
+
 ## What Endos does here, and what it does not
 
 - **Endos checks your Ergo agent's MCP tool calls. Only those.** Codex and Claude Code do much
