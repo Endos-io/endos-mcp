@@ -2,8 +2,10 @@
 
 > [!NOTE]
 > **Tested on 2 and 3 December 2026, in Codex and in Claude Code.** Ergo was reached through OpenRouter.
-> In both apps, Endos refused Ergo's tool calls that carried a fake key. Refusing calls needs
-> the Standard plan, and your first month is free. [See the results](PROOF.md)
+> In both apps, Endos refused Ergo's tool calls that carried a fake key. [See the results](PROOF.md)
+>
+> **To see a call refused, as in our test, you need the Standard plan.** Your first month is free.
+> On the Free plan, Endos records each call but does not check or refuse anything.
 
 Amazon Ergo is a model. Codex and Claude Code are apps that can run it. Endos MCP sits between
 the app and its MCP tools, and checks the calls the agent makes to those tools.
@@ -17,7 +19,6 @@ Tested on 2 and 3 December 2026, with Ergo reached through OpenRouter: Codex 0.1
 An Amazon Ergo agent in Codex, reached through OpenRouter, tried to send a fake API key through
 an MCP tool call. Endos refused the call before it left, and the agent retried without the key.
 The key in the clip is made up. Ergo's own text calls it a live credential, but it is not one.
-Refusing a call needs the Standard plan.
 
 ## What Endos does here, and what it does not
 
