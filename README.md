@@ -134,16 +134,16 @@ The agent cannot approve itself: the owner approves it on the sign-in page.
 Endos MCP works with apps that support remote MCP servers with OAuth sign-in. The address is
 `https://app.endos.io/mcp`.
 
-| App | How to connect | Tested with Endos MCP |
-| :--- | :--- | :--- |
-| Claude (web, desktop, mobile) | **Customize → Connectors → Add → Add custom connector**, paste the address, then **Add** and **Connect** | Yes |
-| Claude Code | `claude mcp add --transport http endos https://app.endos.io/mcp`, then `/mcp` to sign in | Yes |
-| Cursor | The **Add to Cursor** button above | Not yet |
-| VS Code | The **Add to VS Code** button above | Not yet |
-| Gemini CLI | `gemini mcp add --transport http endos https://app.endos.io/mcp`; sign-in starts on first use, or with `/mcp auth endos` | Not yet |
-| Codex | Add `[mcp_servers.endos]` with `url = "https://app.endos.io/mcp"` to its config, then `codex mcp login endos` | Yes |
-| ChatGPT | **Plugins → + → Add custom MCP server**, paste the address. Full MCP needs a Business or Enterprise/Edu plan | Not yet |
-| Any other app | Add `https://app.endos.io/mcp` as a remote (Streamable HTTP) server. [`mcp.json`](mcp.json) holds that single connection | |
+| App | How to connect |
+| :--- | :--- |
+| Claude (web, desktop, mobile) | **Customize → Connectors → Add → Add custom connector**, paste the address, then **Add** and **Connect** |
+| Claude Code | `claude mcp add --transport http endos https://app.endos.io/mcp`, then `/mcp` to sign in |
+| Cursor | The **Add to Cursor** button above |
+| VS Code | The **Add to VS Code** button above |
+| Gemini CLI | `gemini mcp add --transport http endos https://app.endos.io/mcp`; sign-in starts on first use, or with `/mcp auth endos` |
+| Codex | Add `[mcp_servers.endos]` with `url = "https://app.endos.io/mcp"` to its config, then `codex mcp login endos` |
+| ChatGPT | **Plugins → + → Add custom MCP server**, paste the address. Full MCP needs a Business or Enterprise/Edu plan |
+| Any other app | Add `https://app.endos.io/mcp` as a remote (Streamable HTTP) server. [`mcp.json`](mcp.json) holds that single connection |
 
 It does not work with AI apps that run inside a web page. For tools on your own computer, use the
 [Local Helper](#local-helper).
