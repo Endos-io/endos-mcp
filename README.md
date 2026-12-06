@@ -227,6 +227,8 @@ tool's account and the audit log, which apply on both plans.
 - **Accounts:** agents never approved are deleted after 7 days, and owners can export or erase
   their account.
 
+Privacy and terms: [Privacy policy](https://endos.io/privacy), [Terms of service](https://endos.io/terms) and [Cookie policy](https://endos.io/cookies).
+
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Local Helper
