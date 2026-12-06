@@ -3,7 +3,7 @@
   "name": "io.endos/endos-mcp",
   "title": "Endos MCP",
   "description": "Connect your team to any MCP tool with verified execution and commerce infrastructure for AI agents.",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "websiteUrl": "https://endos.io",
   "repository": {
     "url": "https://github.com/Endos-io/endos-mcp",
