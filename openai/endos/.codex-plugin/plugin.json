@@ -1,0 +1,31 @@
+{
+  "name": "endos",
+  "version": "0.1.0",
+  "description": "Endos is a security layer for AI agents. It checks an agent's calls to the tools its owner connected, before they leave, and refuses recognized personal data, secrets and risky links. Unsafe answers can be cleaned before the agent sees them, and changed tools are held until the owner approves them. Endos's own read-only tools let the agent see its status, check a draft before sending it, and learn why a call was refused or held. The agent cannot approve itself or change a setting: those stay with the owner on the Endos dashboard.",
+  "author": {
+    "name": "Endos"
+  },
+  "interface": {
+    "displayName": "Endos",
+    "shortDescription": "Guard what your agent sends",
+    "longDescription": "Endos is a security layer for AI agents. It stops confidential company data from leaving your organisation while your agent uses tools.\n\nThe owner of an Endos account decides which tools their agents may use, signs in to each one on the Endos dashboard, and approves each agent. Endos then checks the agent's calls to those tools before they leave. It refuses recognized personal data, secrets and keys, risky links and oversized content, and it can clean or hold back unsafe answers before they reach the agent. A tool whose definition changes is held until the owner looks at it again. Tool logins are sealed by Endos and never shown to the agent.\n\nIn ChatGPT and Codex, Endos gives the agent its own read-only tools to understand what happened:\n- Get Endos status: whether the owner approved this agent, which protections are on, and how many items wait for the owner.\n- Check text before sending: runs Endos's outgoing check on a draft without sending it, and says what to change.\n- Explain a refusal: why Endos refused, held or withheld a call, and what to change.\n- List held items: what waits for the owner's decision. Only the owner can approve, on the Endos dashboard.\n- Get cleaning report: what Endos removed from a tool's answer, as counts by category.\n- List connections and List changed tools: which of the owner's connected tools this agent can use, and which changed since the owner approved them.\n\nThe agent cannot approve itself, release a held item or change a setting. Those stay with the owner.\n\nEndos does not give access to any outside service by itself. The checks of outgoing text run inside Endos, under the owner's own settings, and nothing is sent anywhere.\n\nGetting started: create an Endos account at https://endos.io, then connect Endos in ChatGPT or Codex and press Allow on the Endos sign-in page. Checking text before sending needs the Standard plan.\n\nEndos keeps call contents encrypted for 30 days so the owner can review them, and call summaries for 90 days. It does not sell data or use it to train AI models. Details: https://endos.io/privacy",
+    "developerName": "Endos",
+    "capabilities": ["Read"],
+    "defaultPrompt": [
+      "Is my Endos protection set up?",
+      "Check this text with Endos before I send it.",
+      "Why did Endos refuse my last call?"
+    ],
+    "websiteURL": "https://endos.io",
+    "supportURL": "https://github.com/Endos-io/endos-mcp/issues",
+    "privacyPolicyURL": "https://endos.io/privacy",
+    "termsOfServiceURL": "https://endos.io/terms",
+    "brandColor": "#FA5914",
+    "brandColorDark": "#FA5914",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo-dark.png",
+    "composerIcon": "./assets/logo.png",
+    "composerIconDark": "./assets/logo-dark.png"
+  },
+  "mcpServers": "./.mcp.json"
+}
