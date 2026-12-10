@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "endos": {
+      "type": "http",
+      "url": "https://app.endos.io/mcp"
+    }
+  }
+}
