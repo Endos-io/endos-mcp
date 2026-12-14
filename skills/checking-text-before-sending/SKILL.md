@@ -48,5 +48,6 @@ checked.
   call id.
 - `endos_list_connections` lists the connection ids this tool accepts.
 
-A common sequence: check the draft, change what the refused answer names,
-check again, then make the real call.
+A common sequence: check the draft once, change what a refused answer names,
+then make the real call. Endos checks the real call too, so there is no need
+to check the draft again.
