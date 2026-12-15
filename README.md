@@ -235,8 +235,8 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 For agents that run tools on your own computer, Endos also offers a Local Helper, for Claude
 Desktop, Claude Code, Cursor, the ChatGPT desktop app and Codex on macOS (Apple silicon), Linux
-(x86_64 and arm64) and Windows (x86_64 and arm64). Support for the ChatGPT desktop app and Codex came in helper 0.1.5, and is not yet
-tested in those apps. On the Standard plan, it checks calls to local
+(x86_64 and arm64) and Windows (x86_64 and arm64). Support for the ChatGPT desktop app and Codex
+came in helper 0.1.5. On the Standard plan, it checks calls to local
 MCP tools, and for x402 web payments in USDC on Base it checks the payee and amount, and keeps
 each agent within a daily spending cap when the owner sets one. It installs on either plan.
 
