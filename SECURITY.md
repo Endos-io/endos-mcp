@@ -31,6 +31,9 @@ Out of scope:
 
 - The AI apps you connect to Endos MCP, and the third-party services and
   tools behind it. Report problems in those to their own vendors.
+- Inputs that Endos's checks do not catch, or ways around them. Finding these
+  is not a security vulnerability under this policy and is not authorised
+  testing; the Terms ban probing the checks (https://endos.io/terms).
 
 The Endos MCP server code is not in this repository. A report about the
 hosted service is still in scope; report it privately as above.
